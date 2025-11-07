@@ -1,12 +1,35 @@
 import React from 'react';
+import { BrowserRouter,Routes,Route } from 'react-router-dom';
+import Footer from './Components/Footer';
+import Navbar from './Components/Navbar';
+import Home from './Pages/Home';
+import About from './Pages/About';
+import PageNotFound from './Pages/PageNotFound';
+import Product from './Pages/Product';
+import ProductDetail from './Pages/ProductDetail';
 
 const App = () => {
   return (
-    <div>
-      <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-    </div>
+    <>
+     <BrowserRouter>
+      <div>
+        <Navbar />
+      </div>
+     <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="About" element = {<About/>} />
+      <Route path="Products" element = {<Product/>} />
+      <Route path="product/:id" element ={<ProductDetail/>} />
+
+
+      <Route path="*" element={<PageNotFound />} /> 
+     </Routes>
+     <div>
+      <Footer />
+     </div>
+     </BrowserRouter>
+ 
+    </>
   );
 };
 
